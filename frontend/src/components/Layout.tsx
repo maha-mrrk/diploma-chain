@@ -6,6 +6,8 @@ const links = [
   { to: '/institution', label: 'Institution' },
   { to: '/admin', label: 'Admin' },
   { to: '/history', label: 'Historique' },
+  { to: '/student', label: 'Étudiant' },
+  { to: '/verify', label: 'Vérification' },
 ]
 
 export default function Layout() {
