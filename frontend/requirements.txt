@@ -1,0 +1,34 @@
+# Prérequis du frontend (dApp Institution et Administrateur)
+#
+# Projet Node.js : les dépendances sont déclarées dans package.json et
+# verrouillées dans package-lock.json. Ce fichier est une fiche de prérequis
+# à lire ; il n'est pas utilisé par pip.
+#
+# Installation des dépendances (versions exactes du verrou) :
+#   npm ci
+# ou, pour installer et mettre à jour le verrou :
+#   npm install
+
+# --- Outils à installer sur la machine ---
+Node.js >= 20.19 (ou >= 22.12)
+npm (fourni avec Node.js)
+Git
+MetaMask (extension de navigateur)
+
+# --- Dépendances d'exécution (package.json, "dependencies") ---
+react
+react-dom
+react-router-dom
+ethers (v6)
+
+# --- Dépendances de développement (package.json, "devDependencies") ---
+vite
+typescript
+@vitejs/plugin-react
+oxlint (analyse du code, selon le template Vite)
+
+# --- Éléments du reste du dépôt nécessaires pour tester ---
+shared/abi/DiplomaRegistry.json          (Membre 1)
+shared/deployments/<réseau>.json         (Membre 2)
+Hardhat (nœud local sur http://127.0.0.1:8545, chainId 31337)
+Serveur off-chain sur http://localhost:3001 (POST /upload)
