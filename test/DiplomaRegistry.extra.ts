@@ -180,11 +180,18 @@ describe("DiplomaRegistry - tests complémentaires", function () {
       ).to.be.revertedWithCustomError(registry, "DuplicateDiplomaHash");
     });
 
-    it("un émetteur retiré peut encore révoquer ses propres diplômes", async function () {
+it("un émetteur retiré ne peut plus révoquer ses propres diplômes, mais le owner le peut", async function () {
       await registry.removeIssuer(issuer.address);
-      await expect(registry.connect(issuer).revokeDiploma(1, Reason.DataEntryError))
-        .to.emit(registry, "Revoked");
+
+      await expect(
+        registry.connect(issuer).revokeDiploma(1, Reason.DataEntryError)
+      ).to.be.revertedWithCustomError(registry, "UnauthorizedRevocation");
+
+      await expect(
+        registry.connect(owner).revokeDiploma(1, Reason.DataEntryError)
+      ).to.emit(registry, "Revoked");
     });
+
   });
 
   describe("Gestion des émetteurs", function () {
